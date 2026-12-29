@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Shihab-Miah/fluidframe-motion-studio/actions/workflows/ci.yml"><img src="https://github.com/Shihab-Miah/fluidframe-motion-studio/actions/workflows/ci.yml/badge.svg" alt="FluidFrame CI" /></a>
-  <a href="https://www.agensi.io/skills/fluidframe-motion-studio"><img src="https://img.shields.io/badge/Agensi_Skill-Free-2F665E?style=flat-square" alt="Agensi Skill" /></a>
+  <a href="https://www.agensi.io/skills/fluidframe-motion-studio"><img src="https://img.shields.io/badge/Agensi_Skill-%244.99-2F665E?style=flat-square" alt="Agensi Skill" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-D94E34?style=flat-square" alt="MIT License" /></a>
   <a href="#quickstart"><img src="https://img.shields.io/badge/Dependencies-Zero-181A1B?style=flat-square" alt="Zero Dependencies" /></a>
 </p>
@@ -75,7 +75,7 @@ python3 scripts/motion_audit.py examples/bad_linear_demo.css
 
 Uses the open `SKILL.md` format for **Claude Code**, **Cursor**, **Codex CLI**, **VS Code Copilot**, **Gemini CLI**, and **AntiGem**.
 
-Copy this repo folder into your agent's skills directory (or install from [Agensi](https://www.agensi.io/skills/fluidframe-motion-studio)).
+Copy this repo folder into your agent's skills directory (or grab the ready-to-install bundle on [Agensi ($4.99 to support development)](https://www.agensi.io/skills/fluidframe-motion-studio)).
 
 ## Author & More Projects
 
