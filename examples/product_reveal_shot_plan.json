@@ -1,0 +1,76 @@
+{
+  "project": {
+    "title": "SaaS Dashboard Hero Reveal",
+    "aspect": "16:9",
+    "fps": 60,
+    "duration_sec": 4.2,
+    "medium": "HTML/CSS + Canvas"
+  },
+  "lighting": {
+    "key_angle_deg": 225,
+    "shadow_tint_hex": "#162229",
+    "grain_pct": 2.5,
+    "vignette_pct": 30
+  },
+  "safe_zones": {
+    "respect_vertical_ui": false
+  },
+  "audio": {
+    "bpm": 108,
+    "ambience": "Warm low room tone + subtle filtered vinyl air"
+  },
+  "layers": [
+    { "name": "background_grid", "parallax": 0.72 },
+    { "name": "mid_cards", "parallax": 0.96 },
+    { "name": "hero_window", "parallax": 1.0 },
+    { "name": "foreground_particles", "parallax": 1.48 }
+  ],
+  "shots": [
+    {
+      "id": "s1_frame_arrive",
+      "start_sec": 0.0,
+      "end_sec": 1.1,
+      "motion_kind": "ui",
+      "action": "Hero app window rises 18px with soft contact shadow fading in and faint rim highlight.",
+      "easing": "spring:silky",
+      "camera": { "zoom_start": 1.04, "zoom_end": 1.0, "pan": [0, 0] },
+      "sound_cue": "Soft low sub thud + brushed air release",
+      "sound_category": "impact"
+    },
+    {
+      "id": "s2_metric_cards",
+      "start_sec": 0.85,
+      "end_sec": 2.2,
+      "motion_kind": "ui",
+      "action": "Four KPI cards cascade in from lower offset while chart line draws left-to-right.",
+      "easing": "cubic-bezier(0.14, 1.0, 0.28, 1.0)",
+      "group_count": 4,
+      "stagger_ms": 52,
+      "camera": { "zoom_start": 1.0, "zoom_end": 1.09, "pan": [24, -10] },
+      "sound_cue": "Four soft staggered wood-block ticks",
+      "sound_category": "ui"
+    },
+    {
+      "id": "s3_cursor_focus",
+      "start_sec": 2.2,
+      "end_sec": 3.4,
+      "motion_kind": "organic",
+      "action": "Cursor travels along a gentle arc to the revenue spike, tooltip springs open with subtle overshoot.",
+      "easing": "spring:taut",
+      "camera": { "zoom_start": 1.09, "zoom_end": 1.16, "pan": [42, -16] },
+      "sound_cue": "Light cloth sweep + crisp UI click on tooltip land",
+      "sound_category": "foley"
+    },
+    {
+      "id": "s4_settle_hold",
+      "start_sec": 3.4,
+      "end_sec": 4.2,
+      "motion_kind": "ui",
+      "action": "Gentle 1.5% idle breathing drift while tagline fades cleanly beneath the frame.",
+      "easing": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+      "camera": { "zoom_start": 1.16, "zoom_end": 1.12, "pan": [12, 0] },
+      "sound_cue": "Warm resonant chord tail fading to room tone",
+      "sound_category": "music"
+    }
+  ]
+}

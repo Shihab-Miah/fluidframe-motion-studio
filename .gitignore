@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+*.zip
+assets/crop_check_preview.png

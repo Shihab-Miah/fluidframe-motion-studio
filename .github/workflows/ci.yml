@@ -1,0 +1,30 @@
+name: FluidFrame CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Python self-tests
+        run: python scripts/verify_all.py
+      - name: Verify JS ES module runtime
+        run: |
+          node --input-type=module -e '
+            import { makeBezier, evalSpring, ArcPath, KinematicChain, CameraRig, shadowVector } from "./lib/fluidframe.js";
+            if (Math.abs(evalSpring(2.5, 0, 100).value - 100) > 0.1) process.exit(1);
+            const sv = shadowVector(225, 100);
+            if (sv.dx <= 0 || sv.dy <= 0) process.exit(1);
+            console.log("JS OK");
+          '

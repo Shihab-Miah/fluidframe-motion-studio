@@ -1,0 +1,63 @@
+{
+  "project": {
+    "title": "Top-Down Aquatic Reel Loop",
+    "aspect": "9:16",
+    "fps": 30,
+    "duration_sec": 6.0,
+    "medium": "HTML5 Canvas + Web Audio"
+  },
+  "lighting": {
+    "key_angle_deg": 225,
+    "shadow_tint_hex": "#0d2926",
+    "grain_pct": 2.2,
+    "vignette_pct": 36
+  },
+  "safe_zones": {
+    "respect_vertical_ui": true
+  },
+  "audio": {
+    "bpm": 96,
+    "ambience": "Gentle pond surface lapping + distant muted crickets"
+  },
+  "layers": [
+    { "name": "stone_bed", "parallax": 0.78 },
+    { "name": "caustic_shimmer", "parallax": 0.88 },
+    { "name": "swimmer_and_shadow", "parallax": 1.0 },
+    { "name": "lily_pads_foreground", "parallax": 1.42 }
+  ],
+  "shots": [
+    {
+      "id": "s1_entry_glide",
+      "start_sec": 0.0,
+      "end_sec": 2.0,
+      "motion_kind": "organic",
+      "action": "Articulated swimmer enters lower-left along an arc-length Catmull-Rom S-curve; tail joints trail by spine distance with low-effort coast.",
+      "easing": "cubic-bezier(0.62, 0.0, 0.34, 1.0)",
+      "camera": { "zoom_start": 1.0, "zoom_end": 1.08, "pan": [0, -18] },
+      "sound_cue": "Soft water displacement whoosh at 0.3s",
+      "sound_category": "foley"
+    },
+    {
+      "id": "s2_turn_burst",
+      "start_sec": 2.0,
+      "end_sec": 3.8,
+      "motion_kind": "organic",
+      "action": "Quick tail anticipation tuck followed by two strong undulating bursts curving around center lily pad, casting offset teal-tinted shadow below.",
+      "easing": "spring:buoyant",
+      "camera": { "zoom_start": 1.08, "zoom_end": 1.18, "pan": [32, -26] },
+      "sound_cue": "Crisp ripple splash + faint concentric ring ping",
+      "sound_category": "foley"
+    },
+    {
+      "id": "s3_drift_exit",
+      "start_sec": 3.8,
+      "end_sec": 6.0,
+      "motion_kind": "organic",
+      "action": "Glides smoothly beneath blurred foreground pad toward upper-right while camera relaxes back to wide framing.",
+      "easing": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+      "camera": { "zoom_start": 1.18, "zoom_end": 1.0, "pan": [0, 0] },
+      "sound_cue": "Low water swirl fading into calm pond ambience",
+      "sound_category": "ambience"
+    }
+  ]
+}
