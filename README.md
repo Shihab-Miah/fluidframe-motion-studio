@@ -1,33 +1,54 @@
 <p align="center">
-  <img src="assets/logo.png" alt="FluidFrame Motion Studio Logo" width="136" />
+  <a href="https://github.com/Shihab-Miah/fluidframe-motion-studio">
+    <img src="assets/logo.png" alt="FluidFrame Motion Studio" width="144" />
+  </a>
 </p>
 
-# FluidFrame Motion Studio
+<h1 align="center">FluidFrame Motion Studio</h1>
 
-An agent skill and zero-dependency motion toolkit for building animations that feel directed instead of auto-generated. Works across HTML/CSS, Canvas, SVG, Three.js, Remotion, and Python/FFmpeg pipelines.
+<p align="center">
+  <strong>Turn stiff AI animations into smooth, directed motion with real physics, validated shot plans, audio cue sheets, and automated linting.</strong>
+</p>
 
-Built by **Shihab Miah** ([github.com/Shihab-Miah](https://github.com/Shihab-Miah)) · MIT License
+<p align="center">
+  <a href="https://github.com/Shihab-Miah/fluidframe-motion-studio/actions/workflows/ci.yml"><img src="https://github.com/Shihab-Miah/fluidframe-motion-studio/actions/workflows/ci.yml/badge.svg" alt="FluidFrame CI" /></a>
+  <a href="https://www.agensi.io/skills/fluidframe-motion-studio"><img src="https://img.shields.io/badge/Agensi_Skill-Free-2F665E?style=flat-square" alt="Agensi Skill" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-D94E34?style=flat-square" alt="MIT License" /></a>
+  <a href="#quickstart"><img src="https://img.shields.io/badge/Dependencies-Zero-181A1B?style=flat-square" alt="Zero Dependencies" /></a>
+</p>
 
-## Why use it
+---
 
-Quick AI animations usually share the same giveaway flaws: constant-speed `linear` timing, ten elements entering on frame zero, pure-black shadows, a dead static camera, and no audio cues. FluidFrame replaces guesswork with six concrete checks and working code:
+Most quick animations fall flat for the same five reasons: constant-speed `linear` timing, every element entering on frame zero, pure-black drop shadows, a locked camera, and zero sound cues.
 
-1. **Validated Beat Sheets (`scripts/shot_plan_validator.py`)** — Catch bad timing, missing parallax depth, pure-black shadows, and locked cameras *before* coding.
-2. **Real Physics & Path Math (`scripts/motion_math.py` + `lib/fluidframe.js`)** — Frame-rate-independent analytical springs, Newton-Raphson cubic-bezier curves, centripetal Catmull-Rom arc-length paths, and multi-link follow-through chains.
-3. **CSS Tokens (`lib/fluidframe-tokens.css`)** — Asymmetric easing presets, stagger classes, tinted shadows, and `prefers-reduced-motion` support out of the box.
-4. **Audio Cue Sheets (`scripts/audio_cue_sheet.py`)** — Export beat-aligned Markdown or CSV foley/ambience sheets (plus lightweight Web Audio helpers inside `fluidframe.js`).
-5. **Automated Motion Linter (`scripts/motion_audit.py`)** — Scan HTML/CSS/JS/TS/Python files to spot `linear` motion tells, zero-stagger blocks, pure-black shadows, and missing camera depth.
-6. **Self-Test Suite (`scripts/verify_all.py`)** — Verify math invariants, positive/negative validator cases, cue generation, and linter rules in under a second.
+**FluidFrame Motion Studio** fixes that with a portable `SKILL.md` workflow plus small, zero-dependency Python and JavaScript tools you can run anywhere: HTML/CSS, 2D Canvas, SVG, Three.js, Remotion, Blender, or Python/FFmpeg.
+
+## What's Inside
+
+| Module | What it does |
+| :--- | :--- |
+| **[`scripts/shot_plan_validator.py`](scripts/shot_plan_validator.py)** | Checks `shot_plan.json` *before* writing animation code (aspect ratio, FPS, safe zones, single key light, parallax depths, easing, stagger spacing, camera moves, audio coverage). |
+| **[`scripts/motion_math.py`](scripts/motion_math.py)** | Pure Python stdlib analytical damped springs, Newton-Raphson cubic-bezier solver, centripetal Catmull-Rom arc-length splines, and frame-by-frame `JSON`/`CSV` curve baking. |
+| **[`lib/fluidframe.js`](lib/fluidframe.js)** | Zero-dependency ES module runtime: `evalSpring`, `makeBezier`, `ArcPath`, `KinematicChain` (follow-through spine solver), `CameraRig` (lagged parallax projection), `shadowVector`, and Web Audio cues (`tick`, `subThud`, `airSweep`). |
+| **[`lib/fluidframe-tokens.css`](lib/fluidframe-tokens.css)** | Ready-to-import CSS custom properties for asymmetric enter/exit curves, staggered reveals, background-tinted shadows, and `prefers-reduced-motion` support. |
+| **[`scripts/audio_cue_sheet.py`](scripts/audio_cue_sheet.py)** | Exports timestamped Markdown or CSV foley/ambience cue sheets snapped cleanly to any BPM grid. |
+| **[`scripts/motion_audit.py`](scripts/motion_audit.py)** | Static linter for HTML, CSS, JS, TS, JSX, TSX, and Python that catches `linear` organic/UI timing, pure-black shadows, missing reduced-motion rules, zero stagger, and flat camera loops. |
+| **[`scripts/verify_all.py`](scripts/verify_all.py)** | Self-test suite verifying math invariants, positive/negative validator checks, cue generation, and linter rules. |
+
+Docs live under [`references/`](references/) (`CRAFT_PLAYBOOK.md`, `TIMING_AND_LIGHTING.md`, `SHOT_PLAN_SCHEMA.md`), with ready-to-run samples in [`examples/`](examples/).
 
 ## Quickstart
 
-Requires **Python 3.10+** (standard library only, zero `pip install`).
+Requires **Python 3.10+** (standard library only, zero `pip install`). Works cleanly with **Node 18+** for `lib/fluidframe.js`.
 
 ```bash
-# Run self-tests
+git clone https://github.com/Shihab-Miah/fluidframe-motion-studio.git
+cd fluidframe-motion-studio
+
+# Run the self-test suite
 python3 scripts/verify_all.py
 
-# Validate a shot plan
+# Validate a shot plan before building
 python3 scripts/shot_plan_validator.py examples/creature_swim_shot_plan.json
 
 # Bake spring samples for Blender, After Effects, or Remotion
@@ -36,15 +57,31 @@ python3 scripts/motion_math.py --mode spring --preset taut --duration 1.2 --fps 
 # Export a BPM-aligned audio cue sheet
 python3 scripts/audio_cue_sheet.py examples/product_reveal_shot_plan.json --bpm 108
 
-# Lint existing animation code for robotic tells
+# Scan existing animation files for flat/robotic tells
 python3 scripts/motion_audit.py examples/bad_linear_demo.css
 ```
 
+## Spring & Easing Presets
+
+| Spring | Stiffness `k` | Damping `c` | Mass `m` | Feel |
+| :--- | ---: | ---: | ---: | :--- |
+| `silky` | 155 | 25 | 1.0 | Smooth rest, almost zero overshoot |
+| `taut` | 310 | 28 | 1.0 | Quick snap, crisp settle |
+| `buoyant` | 220 | 16 | 1.0 | Lively bounce for playful turns |
+| `weighted` | 135 | 22 | 1.6 | Heavy inertia for large panels |
+| `micro` | 420 | 34 | 0.9 | Immediate response for toggles & buttons |
+
 ## Compatible Agents
 
-Follows the portable `SKILL.md` format for **Claude Code**, **Cursor**, **Codex CLI**, **VS Code Copilot**, **Gemini CLI**, and **AntiGem**.
+Uses the open `SKILL.md` format for **Claude Code**, **Cursor**, **Codex CLI**, **VS Code Copilot**, **Gemini CLI**, and **AntiGem**.
 
-## More Projects
+Copy this repo folder into your agent's skills directory (or install from [Agensi](https://www.agensi.io/skills/fluidframe-motion-studio)).
 
+## Author & More Projects
+
+Built by **Shihab Miah** · Global IT Engineering @ Kyungsung University (`Busan, South Korea`)
 - GitHub: [github.com/Shihab-Miah](https://github.com/Shihab-Miah)
 - LinkedIn: [linkedin.com/in/shihab-miah-925781280](https://www.linkedin.com/in/shihab-miah-925781280/)
+- Agensi: [agensi.io/creators/shihab-miah](https://agensi.io/creators/shihab-miah)
+
+Released under the [MIT License](LICENSE).
